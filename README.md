@@ -110,9 +110,9 @@ Options: `--scope all|system|user`, `--only-user NAME`, `--no-clean`,
 Both machines are x86_64 Arch, so build once and copy the package:
 
 ```sh
-scp flatmaint-0.1.0-1-x86_64.pkg.tar.zst otherhost:/tmp/
-ssh otherhost 'sudo pacman -U --noconfirm /tmp/flatmaint-0.1.0-1-x86_64.pkg.tar.zst'
-ssh otherhost 'sudo systemctl enable --now flatmaint.timer'
+scp flatmaint-0.1.1-1-x86_64.pkg.tar.zst omarchy:/tmp/
+ssh omarchy 'sudo pacman -U --noconfirm /tmp/flatmaint-0.1.1-1-x86_64.pkg.tar.zst'
+ssh omarchy 'sudo systemctl enable --now flatmaint.timer'
 ```
 
 Then, as the desktop user on that machine:

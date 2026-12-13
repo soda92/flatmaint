@@ -1,6 +1,6 @@
 # Maintainer: Jackson Wong <wjxa20152015@gmail.com>
 pkgname=flatmaint
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Weekly Flatpak maintenance: update installations and prune unused runtimes'
 arch=('x86_64' 'aarch64')

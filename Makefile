@@ -1,5 +1,5 @@
 PKGNAME  := flatmaint
-PKGVER   := 0.1.0
+PKGVER   := 0.1.1
 TARBALL  := $(PKGNAME)-$(PKGVER).tar.gz
 SOURCES  := main.go go.mod LICENSE README.md $(PKGNAME).8 $(PKGNAME).service $(PKGNAME).timer
 
