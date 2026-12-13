@@ -33,7 +33,7 @@ jobs:
       image: archlinux:base-devel
     steps:
       - name: Install build dependencies
-        run: pacman -Syu --noconfirm git go
+        run: pacman -Syu --noconfirm git go flatpak
       - uses: actions/checkout@v7
       - name: Build package
         run: |
