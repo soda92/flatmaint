@@ -1,0 +1,21 @@
+[Unit]
+Description=Update Flatpak installations and prune unused runtimes
+Documentation=man:flatmaint(8)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatmaint update --scope all
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+
+# /home and /var remain writable: Flatpak installations live there and
+# runuser drops into each user's home to update their per-user install.
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes

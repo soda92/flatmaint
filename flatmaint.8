@@ -1,0 +1,72 @@
+.\" flatmaint manual page
+.TH FLATMAINT 8 "2026-12-13" "flatmaint 0.1.0" "System Administration"
+.SH NAME
+flatmaint \- update Flatpak installations and prune unused runtimes
+.SH SYNOPSIS
+.B flatmaint
+.I command
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.B flatmaint
+keeps Flatpak installations current and tidy. When run as root it updates the
+system installation and then every human user's per-user installation, using
+.BR runuser (1)
+to drop privileges. Finally it removes unused runtimes.
+.PP
+It is designed to be run from a weekly systemd timer, but every command can
+also be used by hand.
+.SH COMMANDS
+.TP
+.B update
+Update Flatpak installations and (unless
+.B \-\-no\-clean
+is given) remove unused runtimes. This is the default action of the timer.
+.TP
+.B status
+Show applications and runtimes per installation and list refs that exist in
+more than one installation.
+.TP
+.B mask-discover
+Disable the KDE Discover update notifier for the current user, both through
+the XDG autostart entry and a systemd user mask.
+.TP
+.B unmask-discover
+Undo
+.BR mask-discover .
+.TP
+.B version
+Print the version and exit.
+.SH OPTIONS
+.TP
+.BR \-\-scope " " \fIall\fR|\fIsystem\fR|\fIuser\fR
+Which installations to handle. Default: \fIall\fR. The system scope requires
+root; without root,
+.B update
+silently restricts itself to the user installation.
+.TP
+.BR \-\-only\-user " " \fINAME\fR
+When running as root, only update this user's per-user installation.
+.TP
+.B \-\-no\-clean
+Do not remove unused runtimes after updating.
+.TP
+.B \-\-dry\-run
+Show what would be updated. Cleaning is skipped because Flatpak has no dry-run
+mode for
+.BR "uninstall --unused" .
+.TP
+.B \-\-verbose
+Include the raw Flatpak output in the log.
+.SH FILES
+.TP
+.I /etc/systemd/system/flatmaint.timer
+Weekly timer.
+.TP
+.I ~/.config/autostart/org.kde.discover.notifier.desktop
+Autostart override written by
+.BR mask-discover .
+.SH SEE ALSO
+.BR flatpak (1),
+.BR systemd.timer (5)
+.SH AUTHOR
+Jackson Wong <wjxa20152015@gmail.com>

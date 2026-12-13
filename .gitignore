@@ -1,0 +1,7 @@
+/flatmaint
+/flatmaint-*/
+/build/
+/src/
+/pkg/
+/*.tar.gz
+/*.pkg.tar.*
